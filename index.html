@@ -46,8 +46,8 @@
         <a class="text-link" href="#research">Enter the lab <span aria-hidden="true">↗</span></a>
       </div>
       <div class="status-rail" aria-label="Laboratory status">
-        <div><span class="status-dot"></span> Research in motion</div>
-        <div>RQL / 001</div>
+        <div><span class="status-dot"></span><button id="lab-pulse" type="button" title="Interface status only; no live infrastructure telemetry" aria-live="polite">Research in motion</button></div>
+        <div><button class="lab-id" id="lab-id" type="button" aria-label="RQL identifier">RQL / 001</button></div>
         <div id="clock">00:00:00 UTC</div>
       </div>
     </section>
@@ -99,39 +99,52 @@
             <div class="card-icon compute-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Cloud-native security</h3>
             <p>Study cloud-native architectures, security signals, and the design tradeoffs behind more observable, resilient environments.</p>
+            <button class="card-explore" type="button" aria-expanded="false">Open research question <span aria-hidden="true">↗</span></button>
+            <p class="card-insight" hidden>Which signals give defenders useful context without burying them in noise? Explore the <a href="#projects">Quantum Shield research model</a>.</p>
           </article>
           <article data-categories="cybersecurity artificial-intelligence">
             <span class="card-number">02 / CYBERSECURITY</span>
             <div class="card-icon quantum-icon" aria-hidden="true"><i></i><i></i><i></i></div>
             <h3>Threat intelligence &amp; detection</h3>
             <p>Examine how threat signals can be interpreted, correlated, and tested against changing attacker behavior.</p>
+            <button class="card-explore" type="button" aria-expanded="false">Open research question <span aria-hidden="true">↗</span></button>
+            <p class="card-insight" hidden>What makes a signal actionable, and how would a detection hypothesis stand up to controlled testing? <a href="#notebook">Open the lab notebook</a>.</p>
           </article>
           <article data-categories="artificial-intelligence emerging-technology">
             <span class="card-number">03 / ARTIFICIAL INTELLIGENCE</span>
             <div class="card-icon compute-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>AI &amp; intelligent systems</h3>
             <p>Probe where AI can assist detection and analysis—and where reliability, explainability, and security set hard limits.</p>
+            <button class="card-explore" type="button" aria-expanded="false">Open research question <span aria-hidden="true">↗</span></button>
+            <p class="card-insight" hidden>What measurable task could an AI system support, and what failure modes must an experiment expose? <a href="#notebook">Inspect the open questions</a>.</p>
           </article>
           <article data-categories="quantum emerging-technology">
             <span class="card-number">04 / QUANTUM</span>
             <div class="card-icon quantum-icon" aria-hidden="true"><i></i><i></i><i></i></div>
             <h3>Quantum technologies</h3>
             <p>Track quantum computing architectures and the technical milestones that could change the computing landscape.</p>
+            <button class="card-explore" type="button" aria-expanded="false">Open research question <span aria-hidden="true">↗</span></button>
+            <p class="card-insight" hidden>Which technical milestones would change the security or computing assumptions RQL studies? <a href="#watch">Trace future signals</a>.</p>
           </article>
           <article data-categories="cybersecurity quantum">
             <span class="card-number">05 / POST-QUANTUM CRYPTOGRAPHY</span>
             <div class="card-icon materials-icon" aria-hidden="true"><i></i><i></i><i></i></div>
             <h3>Post-quantum security</h3>
             <p>Investigate cryptographic agility, transition risk, and the practical questions behind post-quantum readiness.</p>
+            <button class="card-explore" type="button" aria-expanded="false">Open research question <span aria-hidden="true">↗</span></button>
+            <p class="card-insight" hidden>How might cryptographic dependencies and migration assumptions be mapped in a future research experiment? <a href="#projects">See Quantum Forge</a>.</p>
           </article>
           <article data-categories="emerging-technology">
             <span class="card-number">06 / EMERGING TECHNOLOGY</span>
             <div class="card-icon materials-icon" aria-hidden="true"><i></i><i></i><i></i></div>
             <h3>Emerging computation</h3>
             <p>Map emerging computing models to the infrastructure, security assumptions, and research questions they may disrupt.</p>
+            <button class="card-explore" type="button" aria-expanded="false">Open research question <span aria-hidden="true">↗</span></button>
+            <p class="card-insight" hidden>What changes when a new computing model reaches real infrastructure—and which old assumptions stop holding? <a href="#watch">View the technology watch</a>.</p>
           </article>
         </div>
         <p class="filter-count" aria-live="polite">Showing 6 research areas</p>
+        <a class="inline-link research-trace-link" href="#trace">Trace a research question <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
@@ -156,6 +169,22 @@
               <p>RQL Quantum Shield v0.1 is RQL’s primary cloud-security R&amp;D project. Its research focus is how cloud architecture, security telemetry, and detection logic might fit together to improve visibility and resilience.</p>
               <p>The v0.1 label marks an early R&amp;D stage—not a claim of a released or validated product. Architecture choices, experimental prototypes, and testing are the work ahead; findings should shape the next iteration.</p>
               <span class="project-tag">Current R&amp;D / cloud security</span>
+              <details class="architecture-details">
+                <summary>Inspect the conceptual architecture <span aria-hidden="true">↗</span></summary>
+                <p class="architecture-note">A research model for discussion—not a deployed AWS environment, connected service, or claim of implemented capability.</p>
+                <div class="architecture-flow" role="tablist" aria-label="Quantum Shield conceptual architecture">
+                  <button type="button" role="tab" id="arch-tab-cloud" aria-selected="true" aria-controls="arch-panel-cloud" tabindex="0">AWS Cloud</button>
+                  <button type="button" role="tab" id="arch-tab-telemetry" aria-selected="false" aria-controls="arch-panel-telemetry" tabindex="-1">Security telemetry</button>
+                  <button type="button" role="tab" id="arch-tab-detection" aria-selected="false" aria-controls="arch-panel-detection" tabindex="-1">Detection engine</button>
+                  <button type="button" role="tab" id="arch-tab-risk" aria-selected="false" aria-controls="arch-panel-risk" tabindex="-1">Risk analysis</button>
+                  <button type="button" role="tab" id="arch-tab-dashboard" aria-selected="false" aria-controls="arch-panel-dashboard" tabindex="-1">Dashboard</button>
+                </div>
+                <div class="architecture-panel" id="arch-panel-cloud" role="tabpanel" aria-labelledby="arch-tab-cloud"><span>01 / INPUT</span><h4>AWS Cloud</h4><p>Research boundary: cloud resources and the events a hypothetical security system might observe.</p></div>
+                <div class="architecture-panel" id="arch-panel-telemetry" role="tabpanel" aria-labelledby="arch-tab-telemetry" hidden><span>02 / SIGNAL</span><h4>Security telemetry</h4><p>Candidate signals would need scope, context, and quality checks before they could inform a detection hypothesis.</p></div>
+                <div class="architecture-panel" id="arch-panel-detection" role="tabpanel" aria-labelledby="arch-tab-detection" hidden><span>03 / LOGIC</span><h4>Detection engine</h4><p>A conceptual place to test detection logic against defined scenarios—not a claim that an engine is implemented.</p></div>
+                <div class="architecture-panel" id="arch-panel-risk" role="tabpanel" aria-labelledby="arch-tab-risk" hidden><span>04 / ANALYSIS</span><h4>Risk analysis</h4><p>Explore how findings might be prioritized, with assumptions and uncertainty made visible rather than hidden.</p></div>
+                <div class="architecture-panel" id="arch-panel-dashboard" role="tabpanel" aria-labelledby="arch-tab-dashboard" hidden><span>05 / OUTPUT</span><h4>Dashboard</h4><p>A possible interface for communicating the model’s results; usefulness and interaction design remain research questions.</p></div>
+              </details>
             </div>
           </details>
           <details class="project-card">
@@ -186,8 +215,34 @@
       </div>
     </section>
 
+    <section class="trace-section" id="trace" aria-labelledby="trace-title">
+      <div class="section-label"><span>05</span> Research trace</div>
+      <div class="trace-content">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Follow a question through the lab</p><h2 id="trace-title">From signal<br><em>to next question.</em></h2></div>
+          <p class="section-intro">Explore a possible research path. Steps describe a method, not completed Quantum Shield work or established findings.</p>
+        </div>
+        <div class="trace-steps" role="tablist" aria-label="Research exploration path">
+          <button type="button" role="tab" id="trace-tab-area" aria-selected="true" aria-controls="trace-panel-area" tabindex="0"><span>01</span> Area</button>
+          <button type="button" role="tab" id="trace-tab-question" aria-selected="false" aria-controls="trace-panel-question" tabindex="-1"><span>02</span> Question</button>
+          <button type="button" role="tab" id="trace-tab-experiment" aria-selected="false" aria-controls="trace-panel-experiment" tabindex="-1"><span>03</span> Experiment</button>
+          <button type="button" role="tab" id="trace-tab-prototype" aria-selected="false" aria-controls="trace-panel-prototype" tabindex="-1"><span>04</span> Prototype</button>
+          <button type="button" role="tab" id="trace-tab-finding" aria-selected="false" aria-controls="trace-panel-finding" tabindex="-1"><span>05</span> Finding</button>
+          <button type="button" role="tab" id="trace-tab-next" aria-selected="false" aria-controls="trace-panel-next" tabindex="-1"><span>06</span> Next question</button>
+        </div>
+        <div class="trace-progress" aria-hidden="true"><span id="trace-progress-fill"></span></div>
+        <div class="trace-panel" id="trace-panel-area" role="tabpanel" aria-labelledby="trace-tab-area"><p class="stage-kicker">Choose a signal</p><h3>Cloud security / visibility and detection</h3><p>Begin with a research area: understanding which cloud-security signals could support clearer visibility.</p><a class="inline-link" href="#research">Return to research areas <span aria-hidden="true">↗</span></a></div>
+        <div class="trace-panel" id="trace-panel-question" role="tabpanel" aria-labelledby="trace-tab-question" hidden><p class="stage-kicker">Frame a testable question</p><h3>Which signals add context—and which add noise?</h3><p>Define the scope, threat model, and what evidence would distinguish useful signal from alert volume.</p><a class="inline-link" href="#notebook">Open the research log <span aria-hidden="true">↗</span></a></div>
+        <div class="trace-panel" id="trace-panel-experiment" role="tabpanel" aria-labelledby="trace-tab-experiment" hidden><p class="stage-kicker">Design an experiment</p><h3>Set conditions before interpreting results.</h3><p>A future experiment would need documented inputs, controlled scenarios, and explicit criteria. No results are implied here.</p><a class="inline-link" href="#projects">Inspect the Quantum Shield model <span aria-hidden="true">↗</span></a></div>
+        <div class="trace-panel" id="trace-panel-prototype" role="tabpanel" aria-labelledby="trace-tab-prototype" hidden><p class="stage-kicker">Prototype the smallest useful slice</p><h3>Make the architecture inspectable.</h3><p>Use a bounded prototype to examine interfaces between telemetry, detection, and risk analysis—if research justifies building one.</p><a class="inline-link" href="#projects">Trace the conceptual architecture <span aria-hidden="true">↗</span></a></div>
+        <div class="trace-panel" id="trace-panel-finding" role="tabpanel" aria-labelledby="trace-tab-finding" hidden><p class="stage-kicker">Record what the evidence says</p><h3>A finding can be “this assumption failed.”</h3><p>Record limitations, unexpected behavior, and uncertainty alongside any useful result. Findings are earned through testing; none are claimed by this model.</p><a class="inline-link" href="#notebook">See open lab questions <span aria-hidden="true">↗</span></a></div>
+        <div class="trace-panel" id="trace-panel-next" role="tabpanel" aria-labelledby="trace-tab-next" hidden><p class="stage-kicker">Iteration begins again</p><h3>Every answer sharpens the next question.</h3><p>Decide what to revise, test, or leave alone. Then trace the signal again with better-defined assumptions.</p><a class="inline-link" href="#watch">View the future signal <span aria-hidden="true">↗</span></a></div>
+        <p class="trace-counter" aria-live="polite">Exploration path / 1 of 6</p>
+      </div>
+    </section>
+
     <section class="stages-section" id="stages" aria-labelledby="stages-title">
-      <div class="section-label"><span>05</span> From inquiry to impact</div>
+      <div class="section-label"><span>06</span> From inquiry to impact</div>
       <div class="stages-content">
         <div class="section-heading">
           <div>
@@ -217,7 +272,7 @@
     </section>
 
     <section class="roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="section-label"><span>06</span> RQL roadmap</div>
+      <div class="section-label"><span>07</span> RQL roadmap</div>
       <div class="roadmap-content">
         <div class="section-heading">
           <div><p class="eyebrow"><span></span> Priorities, not promises</p><h2 id="roadmap-title">What we’re<br><em>investigating.</em></h2></div>
@@ -229,11 +284,12 @@
           <li><span class="roadmap-number">03</span><div><h3>Quantum Forge / PQC Sentinel</h3><p>Shape a distinct research module around cryptographic agility and the questions a migration experiment should answer.</p></div><span class="roadmap-horizon">Research project</span></li>
           <li><span class="roadmap-number">04</span><div><h3>Quantix Senesie / future technologies</h3><p>Keep a longer-range lens on quantum and emerging computation, advanced cyber, AI, and post-quantum research.</p></div><span class="roadmap-horizon">Future concept</span></li>
         </ol>
+        <div class="roadmap-links"><a class="inline-link" href="#research">Back to research areas <span aria-hidden="true">↗</span></a><a class="inline-link" href="#watch">See what’s next <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
     <section class="notebook-section" id="notebook" aria-labelledby="notebook-title">
-      <div class="section-label"><span>07</span> Lab notebook</div>
+      <div class="section-label"><span>08</span> Lab notebook</div>
       <div class="notebook-content">
         <div class="section-heading">
           <div>          <p class="eyebrow"><span></span> Open questions / working notes</p><h2 id="notebook-title">Inside the<br><em>investigation.</em></h2></div>
@@ -261,21 +317,26 @@
             <span class="note-status">Question / module research</span>
           </article>
         </div>
+        <a class="inline-link notebook-watch-link" href="#watch">Trace the technology signal <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section class="watch-section" id="watch" aria-labelledby="watch-title">
-      <div class="section-label"><span>08</span> Technology watch</div>
+      <div class="section-label"><span>09</span> Technology watch</div>
       <div class="watch-content">
         <div class="section-heading">
           <div><p class="eyebrow"><span></span> Track the signal / question the trajectory</p><h2 id="watch-title">Don’t chase trends.<br><em>Read trajectories.</em></h2></div>
           <p class="section-intro">A field guide to the shifts that could change technical assumptions. Select a domain to see what RQL is watching—and the questions behind it.</p>
         </div>
         <div class="watch-tabs" role="tablist" aria-label="Technology watch topics">
-          <button type="button" role="tab" id="watch-tab-cloud" aria-selected="true" aria-controls="watch-panel-cloud" tabindex="0">Cloud &amp; security</button>
-          <button type="button" role="tab" id="watch-tab-ai" aria-selected="false" aria-controls="watch-panel-ai" tabindex="-1">Artificial intelligence</button>
-          <button type="button" role="tab" id="watch-tab-quantum" aria-selected="false" aria-controls="watch-panel-quantum" tabindex="-1">Quantum &amp; PQC</button>
-          <button type="button" role="tab" id="watch-tab-emerging" aria-selected="false" aria-controls="watch-panel-emerging" tabindex="-1">Emerging tech</button>
+          <button type="button" role="tab" id="watch-tab-cloud" aria-selected="true" aria-controls="watch-panel-cloud" tabindex="0">Cloud security</button>
+          <button type="button" role="tab" id="watch-tab-ai" aria-selected="false" aria-controls="watch-panel-ai" tabindex="-1">AI</button>
+          <button type="button" role="tab" id="watch-tab-quantum" aria-selected="false" aria-controls="watch-panel-quantum" tabindex="-1">Quantum computing</button>
+          <button type="button" role="tab" id="watch-tab-pqc" aria-selected="false" aria-controls="watch-panel-pqc" tabindex="-1">Post-quantum cryptography</button>
+          <button type="button" role="tab" id="watch-tab-autonomous" aria-selected="false" aria-controls="watch-panel-autonomous" tabindex="-1">Autonomous security</button>
+          <button type="button" role="tab" id="watch-tab-multicloud" aria-selected="false" aria-controls="watch-panel-multicloud" tabindex="-1">Multi-cloud</button>
+          <button type="button" role="tab" id="watch-tab-advanced" aria-selected="false" aria-controls="watch-panel-advanced" tabindex="-1">Advanced computing</button>
+          <button type="button" role="tab" id="watch-tab-emerging" aria-selected="false" aria-controls="watch-panel-emerging" tabindex="-1">Emerging technology</button>
         </div>
         <div class="watch-panel" id="watch-panel-cloud" role="tabpanel" aria-labelledby="watch-tab-cloud">
           <span class="watch-index">01</span><div><p class="stage-kicker">Trajectory / cloud &amp; security</p><h3>Cloud architecture keeps moving.</h3><p>Follow changing trust boundaries, workload identity, telemetry, and threat detection. The question: how should security architecture adapt as the environment shifts?</p></div>
@@ -287,13 +348,18 @@
           <span class="watch-index">03</span><div><p class="stage-kicker">Trajectory / quantum &amp; PQC</p><h3>Quantum progress. Cryptographic lead time.</h3><p>Track computing milestones alongside standards, crypto-agility, and migration complexity. Readiness is an engineering question—not a countdown headline.</p></div>
         </div>
         <div class="watch-panel" id="watch-panel-emerging" role="tabpanel" aria-labelledby="watch-tab-emerging" hidden>
-          <span class="watch-index">04</span><div><p class="stage-kicker">Trajectory / emerging technology</p><h3>New models rewrite old assumptions.</h3><p>Follow emerging compute architectures for what they change in infrastructure, data movement, and security models—and what deserves a closer experiment.</p></div>
+          <span class="watch-index">08</span><div><p class="stage-kicker">Trajectory / emerging technology</p><h3>New models rewrite old assumptions.</h3><p>Follow emerging compute architectures for what they change in infrastructure, data movement, and security models—and what deserves a closer experiment.</p></div>
         </div>
+        <div class="watch-panel" id="watch-panel-pqc" role="tabpanel" aria-labelledby="watch-tab-pqc" hidden><span class="watch-index">04</span><div><p class="stage-kicker">Trajectory / post-quantum cryptography</p><h3>Agility is an architecture question.</h3><p>Follow cryptographic standards, implementation considerations, and migration dependencies. RQL’s interest is in the engineering questions, not a countdown claim.</p></div></div>
+        <div class="watch-panel" id="watch-panel-autonomous" role="tabpanel" aria-labelledby="watch-tab-autonomous" hidden><span class="watch-index">05</span><div><p class="stage-kicker">Trajectory / autonomous security</p><h3>Automation needs boundaries.</h3><p>Explore where security workflows could be automated, how decisions can be bounded, and what should stay observable and reviewable by people.</p></div></div>
+        <div class="watch-panel" id="watch-panel-multicloud" role="tabpanel" aria-labelledby="watch-tab-multicloud" hidden><span class="watch-index">06</span><div><p class="stage-kicker">Trajectory / multi-cloud</p><h3>More environments, more seams.</h3><p>Compare identity, telemetry, and policy assumptions across cloud environments—and ask where a unified view helps or obscures important differences.</p></div></div>
+        <div class="watch-panel" id="watch-panel-advanced" role="tabpanel" aria-labelledby="watch-tab-advanced" hidden><span class="watch-index">07</span><div><p class="stage-kicker">Trajectory / advanced computing</p><h3>Compute is not standing still.</h3><p>Track architectural approaches that may shift performance, access, or security assumptions. Separate demonstrated capability from plausible trajectory.</p></div></div>
+        <a class="inline-link watch-roadmap-link" href="#roadmap">See what’s next on the RQL roadmap <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section class="contact" id="contact">
-      <p class="section-label"><span>09</span> Open channel</p>
+      <p class="section-label"><span>10</span> Open channel</p>
       <div>
         <h2>Got a hard<br><em>question?</em></h2>
         <a class="contact-link" href="mailto:hello@rockquantumlabs.com">Open a research conversation <span aria-hidden="true">↗</span></a>
@@ -308,6 +374,14 @@
     </a>
     <p>© <span id="year"></span> Rock Quantum Labs</p>
   </footer>
+  <dialog class="lab-log" id="lab-log" aria-labelledby="lab-log-title">
+    <form method="dialog"><button class="lab-log-close" aria-label="Close research log">×</button></form>
+    <p class="eyebrow"><span></span> Unindexed research log</p>
+    <h2 id="lab-log-title">Curiosity detected.</h2>
+    <p data-log-message>Log entry: the bug still appears only when someone is watching. The experiment is now watching back. Nothing exploded. That’s usually a good sign.</p>
+    <p class="lab-log-classification">CLASSIFICATION / harmless lab humor</p>
+    <a class="inline-link" href="#notebook">Open the public research log <span aria-hidden="true">↗</span></a>
+  </dialog>
   <script src="script.js"></script>
 </body>
 </html>
