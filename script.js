@@ -6,6 +6,224 @@ const labPulse = document.querySelector("#lab-pulse");
 const labId = document.querySelector("#lab-id");
 const labLog = document.querySelector("#lab-log");
 const labBoot = document.querySelector("#lab-boot");
+const soundToggle = document.querySelector("#sound-toggle");
+const soundLabel = document.querySelector("#sound-label");
+const soundStatus = document.querySelector("#sound-status");
+const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+let soundPreference = false;
+let soundEnabled = false;
+let audioContext;
+let masterGain;
+let ambientOscillators = [];
+let transientOscillators = [];
+
+try {
+  soundPreference = localStorage.getItem("rql-sound-enabled") === "true";
+} catch {
+  soundPreference = false;
+}
+
+function updateSoundControl() {
+  if (!soundToggle || !soundLabel) return;
+  const label = soundEnabled ? "Sound on" : soundPreference ? "Resume sound" : "Sound off";
+  soundLabel.textContent = label;
+  soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+  soundToggle.setAttribute("aria-label", soundEnabled ? "Turn sound off" : soundPreference ? "Resume saved sound preference" : "Turn sound on");
+  soundToggle.title = soundEnabled ? "Sound is on" : soundPreference ? "Sound is paused; activate to resume" : "Sound is off";
+}
+
+function setSoundStatus(message) {
+  if (soundStatus) soundStatus.textContent = message;
+}
+
+function storeSoundPreference(enabled) {
+  soundPreference = enabled;
+  try {
+    localStorage.setItem("rql-sound-enabled", String(enabled));
+  } catch {
+    setSoundStatus("Sound preference could not be saved in this browser.");
+  }
+  updateSoundControl();
+}
+
+function playTone(frequency, offset = 0, duration = 0.14, level = 0.04, type = "sine") {
+  if (!soundEnabled || !audioContext || !masterGain) return;
+  const oscillator = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+  const start = audioContext.currentTime + offset;
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, start);
+  envelope.gain.setValueAtTime(0.0001, start);
+  envelope.gain.exponentialRampToValueAtTime(level, start + 0.018);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  oscillator.connect(envelope);
+  envelope.connect(masterGain);
+  oscillator.onended = () => transientOscillators = transientOscillators.filter((item) => item !== oscillator);
+  transientOscillators.push(oscillator);
+  oscillator.start(start);
+  oscillator.stop(start + duration + 0.025);
+}
+
+function startAmbientTone() {
+  if (!audioContext || !masterGain || ambientOscillators.length) return;
+  [[55, 0.027], [82.41, 0.009]].forEach(([frequency, level]) => {
+    const oscillator = audioContext.createOscillator();
+    const envelope = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    envelope.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    envelope.gain.exponentialRampToValueAtTime(level, audioContext.currentTime + 0.7);
+    oscillator.connect(envelope);
+    envelope.connect(masterGain);
+    oscillator.start();
+    ambientOscillators.push({ oscillator, envelope });
+  });
+}
+
+function stopSound() {
+  soundEnabled = false;
+  storeSoundPreference(false);
+  if (audioContext && masterGain) {
+    const now = audioContext.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setTargetAtTime(0, now, 0.035);
+    ambientOscillators.forEach(({ oscillator, envelope }) => {
+      envelope.gain.cancelScheduledValues(now);
+      envelope.gain.setTargetAtTime(0, now, 0.035);
+      oscillator.stop(now + 0.16);
+    });
+    transientOscillators.forEach((oscillator) => {
+      try {
+        oscillator.stop(now);
+      } catch {
+        // An oscillator may already have completed.
+      }
+    });
+    ambientOscillators = [];
+    transientOscillators = [];
+  }
+  setSoundStatus("Sound off.");
+}
+
+async function startSound() {
+  if (!AudioContextConstructor) return false;
+  try {
+    if (!audioContext) {
+      audioContext = new AudioContextConstructor();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = 0;
+      masterGain.connect(audioContext.destination);
+    }
+    await audioContext.resume();
+  } catch {
+    soundEnabled = false;
+    storeSoundPreference(false);
+    setSoundStatus("Audio could not start in this browser. Sound remains off.");
+    return false;
+  }
+
+  soundEnabled = true;
+  storeSoundPreference(true);
+  masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+  masterGain.gain.setTargetAtTime(0.42, audioContext.currentTime, 0.08);
+  startAmbientTone();
+  [392, 523.25, 659.25, 783.99].forEach((frequency, index) => playTone(frequency, index * 0.13, 0.22, 0.025));
+  setSoundStatus("Sound on. A quiet lab tone is active; use the audio control to pause.");
+  return true;
+}
+
+if (soundToggle) {
+  if (!AudioContextConstructor) {
+    soundToggle.disabled = true;
+    soundToggle.title = "Audio is not supported by this browser";
+    soundToggle.setAttribute("aria-label", "Audio unavailable");
+    soundToggle.setAttribute("aria-pressed", "false");
+    if (soundLabel) soundLabel.textContent = "Audio unavailable";
+    setSoundStatus("Audio is not supported by this browser.");
+  } else {
+    updateSoundControl();
+    if (soundPreference) setSoundStatus("Saved sound preference is paused. Activate the audio control to resume.");
+    soundToggle.addEventListener("click", async () => {
+      if (soundEnabled) {
+        stopSound();
+      } else {
+        soundToggle.disabled = true;
+        try {
+          await startSound();
+        } finally {
+          soundToggle.disabled = false;
+        }
+      }
+    });
+  }
+}
+
+document.addEventListener("click", (event) => {
+  if (!soundEnabled || !(event.target instanceof Element)) return;
+  const control = event.target.closest("button, a, summary");
+  if (!control || control === soundToggle || control.id === "shield-activate" || control.id === "shield-stop") return;
+  playTone(760, 0, 0.035, 0.012);
+});
+
+const shieldActivate = document.querySelector("#shield-activate");
+const shieldStop = document.querySelector("#shield-stop");
+const shieldSequence = document.querySelector("#shield-sequence");
+const shieldSequenceStatus = document.querySelector("#shield-sequence-status");
+let shieldSequenceTimer;
+
+function setShieldSequenceStage(index) {
+  const stages = [...(shieldSequence?.querySelectorAll("[data-stage]") || [])];
+  if (index >= stages.length) {
+    stages.forEach((stage) => {
+      stage.classList.remove("is-active");
+      stage.classList.add("is-complete");
+    });
+    restoreShieldSequenceButton();
+    if (shieldStop) shieldStop.hidden = true;
+    if (shieldSequenceStatus) shieldSequenceStatus.textContent = "SHIELD ACTIVE / sequence complete / illustrative only";
+    return;
+  }
+
+  stages.forEach((stage, stageIndex) => {
+    stage.classList.toggle("is-complete", stageIndex < index);
+    stage.classList.toggle("is-active", stageIndex === index);
+  });
+  const label = stages[index].textContent.trim().toUpperCase();
+  if (shieldSequenceStatus) shieldSequenceStatus.textContent = `${label} / illustrative only`;
+  const activationTones = [196, 261.63, 329.63, 392, 523.25];
+  playTone(activationTones[index], 0, 0.24, 0.045);
+  if (index === activationTones.length - 1) {
+    playTone(659.25, 0.08, 0.28, 0.025);
+  }
+  shieldSequenceTimer = setTimeout(() => setShieldSequenceStage(index + 1), 620);
+}
+
+function restoreShieldSequenceButton() {
+  if (!shieldActivate) return;
+  const returnFocus = document.activeElement === shieldStop;
+  shieldActivate.hidden = false;
+  shieldActivate.setAttribute("aria-pressed", "false");
+  shieldActivate.innerHTML = 'Run illustrative activation sequence <span aria-hidden="true">↗</span>';
+  if (returnFocus) shieldActivate.focus();
+}
+
+function stopShieldSequence() {
+  clearTimeout(shieldSequenceTimer);
+  shieldSequence?.querySelectorAll("[data-stage]").forEach((stage) => stage.classList.remove("is-active", "is-complete"));
+  restoreShieldSequenceButton();
+  if (shieldStop) shieldStop.hidden = true;
+  if (shieldSequenceStatus) shieldSequenceStatus.textContent = "Sequence stopped / illustrative only";
+}
+
+shieldActivate?.addEventListener("click", () => {
+  clearTimeout(shieldSequenceTimer);
+  shieldSequence?.querySelectorAll("[data-stage]").forEach((stage) => stage.classList.remove("is-active", "is-complete"));
+  shieldActivate.setAttribute("aria-pressed", "true");
+  shieldActivate.textContent = "Restart illustrative sequence";
+  if (shieldStop) shieldStop.hidden = false;
+  setShieldSequenceStage(0);
+});
+shieldStop?.addEventListener("click", stopShieldSequence);
 
 function updateClock() {
   if (!clock) return;
@@ -35,6 +253,8 @@ function openLabLog(message) {
   const logMessage = labLog.querySelector("[data-log-message]");
   if (logMessage) logMessage.textContent = message;
   labLog.showModal();
+  playTone(220, 0, 0.28, 0.045);
+  playTone(659.25, 0.12, 0.22, 0.025);
 }
 
 if (labId) {
@@ -313,62 +533,70 @@ document.querySelectorAll(".card-explore").forEach((button) => {
       : 'Close research question <span aria-hidden="true">−</span>';
     insight.hidden = isExpanded;
   });
+});
 
-  const consoleForm = document.querySelector("#console-form");
-  const consoleInput = document.querySelector("#console-input");
-  const consoleOutput = document.querySelector("#console-output");
+const consoleForm = document.querySelector("#console-form");
+const consoleInput = document.querySelector("#console-input");
+const consoleOutput = document.querySelector("#console-output");
+let lastTypingTone = 0;
 
-  function runResearchPrompt(rawPrompt) {
-    const prompt = rawPrompt.trim().toLowerCase().replace(/\s+/g, " ");
-    if (!prompt || !consoleOutput) return;
-    let response;
+consoleInput?.addEventListener("input", () => {
+  const now = performance.now();
+  if (now - lastTypingTone < 65) return;
+  lastTypingTone = now;
+  playTone(960, 0, 0.025, 0.007, "triangle");
+});
 
-    if (prompt === "help") {
-      response = "AVAILABLE / help · status · trace [cloud|quantum|pqc|ai|quantix] · open shield · open log · coffee";
-    } else if (prompt === "status") {
-      response = "INTERFACE / local and responsive\nRESEARCH / exploratory\nLIVE INFRASTRUCTURE TELEMETRY / not connected\nSYSTEM / observing (mostly the questions)";
-    } else if (prompt === "coffee") {
-      response = "COFFEE DEPENDENCY / under investigation\nPRELIMINARY RESULT / sample size remains suspiciously high";
-    } else if (prompt === "open log" || prompt === "open lab log") {
-      response = "RESEARCH LOG / opened\nNothing classified. The interesting questions are already public.";
-      openLabLog("Congratulations. You found something you weren’t supposed to find. Fortunately, it’s just a research note: we have questions. Unfortunately, we also have more questions.");
-    } else if (prompt === "open shield" || prompt === "open quantum shield") {
-      const shield = document.querySelector(".project-card");
-      if (shield) {
-        shield.open = true;
-        const architecture = shield.querySelector(".architecture-details");
-        if (architecture) architecture.open = true;
-        shield.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      response = "THREAD / Quantum Shield v0.1\nSCOPE / cloud-security R&D\nARCHITECTURE / conceptual research model";
-    } else if (prompt.startsWith("trace ")) {
-      const target = prompt.slice(6);
-      const aliases = { "cloud security": "cloud", "cloud": "cloud", "quantum": "quantum", "pqc": "pqc", "post-quantum": "pqc", "ai": "ai", "quantix": "emerging", "quantix senesie": "emerging", "autonomous security": "autonomous", "multi-cloud": "multicloud" };
-      const selected = aliases[target];
-      if (selected && selectSignal(selected)) {
-        response = `SIGNAL / ${signalDetails[selected].title}\nTHREAD / connected to ${signalDetails[selected].status.toLowerCase()}\nNEXT / follow the illuminated node`;
-      } else {
-        response = "NO MATCH / try trace cloud, quantum, pqc, ai, or quantix\nThe unknown remains available for future research.";
-      }
-    } else {
-      response = `NO ROUTE / “${rawPrompt.trim().slice(0, 48)}”\nThis console is a small prompt interface, not a shell. Try help.`;
+function runResearchPrompt(rawPrompt) {
+  const prompt = rawPrompt.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!prompt || !consoleOutput) return;
+  let response;
+
+  if (prompt === "help") {
+    response = "AVAILABLE / help · status · trace [cloud|quantum|pqc|ai|quantix] · open shield · open log · coffee";
+  } else if (prompt === "status") {
+    response = "INTERFACE / local and responsive\nRESEARCH / exploratory\nLIVE INFRASTRUCTURE TELEMETRY / not connected\nSYSTEM / observing (mostly the questions)";
+  } else if (prompt === "coffee") {
+    response = "COFFEE DEPENDENCY / under investigation\nPRELIMINARY RESULT / sample size remains suspiciously high";
+  } else if (prompt === "open log" || prompt === "open lab log") {
+    response = "RESEARCH LOG / opened\nNothing classified. The interesting questions are already public.";
+    openLabLog("Congratulations. You found something you weren’t supposed to find. Fortunately, it’s just a research note: we have questions. Unfortunately, we also have more questions.");
+  } else if (prompt === "open shield" || prompt === "open quantum shield") {
+    const shield = document.querySelector(".project-card");
+    if (shield) {
+      shield.open = true;
+      const architecture = shield.querySelector(".architecture-details");
+      if (architecture) architecture.open = true;
+      shield.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-
-    consoleOutput.textContent = `> ${prompt}\n${response}`;
+    response = "THREAD / Quantum Shield v0.1\nSCOPE / cloud-security R&D\nARCHITECTURE / conceptual research model";
+  } else if (prompt.startsWith("trace ")) {
+    const target = prompt.slice(6);
+    const aliases = { "cloud security": "cloud", "cloud": "cloud", "quantum": "quantum", "pqc": "pqc", "post-quantum": "pqc", "ai": "ai", "quantix": "emerging", "quantix senesie": "emerging", "autonomous security": "autonomous", "multi-cloud": "multicloud" };
+    const selected = aliases[target];
+    if (selected && selectSignal(selected)) {
+      response = `SIGNAL / ${signalDetails[selected].title}\nTHREAD / connected to ${signalDetails[selected].status.toLowerCase()}\nNEXT / follow the illuminated node`;
+    } else {
+      response = "NO MATCH / try trace cloud, quantum, pqc, ai, or quantix\nThe unknown remains available for future research.";
+    }
+  } else {
+    response = `NO ROUTE / “${rawPrompt.trim().slice(0, 48)}”\nThis console is a small prompt interface, not a shell. Try help.`;
   }
 
-  consoleForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    runResearchPrompt(consoleInput?.value || "");
-  });
+  consoleOutput.textContent = `> ${prompt}\n${response}`;
+}
 
-  document.querySelectorAll("[data-command]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const prompt = button.dataset.command || "";
-      if (consoleInput) consoleInput.value = prompt;
-      runResearchPrompt(prompt);
-      consoleInput?.focus();
-    });
+consoleForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  runResearchPrompt(consoleInput?.value || "");
+});
+
+document.querySelectorAll("[data-command]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const prompt = button.dataset.command || "";
+    if (consoleInput) consoleInput.value = prompt;
+    runResearchPrompt(prompt);
+    consoleInput?.focus();
   });
 });
 

@@ -27,9 +27,6 @@
       <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
       <span>ROCK QUANTUM <b>LABS</b></span>
     </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
-      <span></span><span></span>
-    </button>
     <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
       <a href="#mission">Mission</a>
       <a href="#environment">Lab</a>
@@ -40,6 +37,16 @@
       <a href="#watch">Technology Watch</a>
       <a href="about.html">About</a>
     </nav>
+    <div class="nav-actions">
+      <button class="sound-toggle" type="button" id="sound-toggle" aria-label="Turn sound on" aria-pressed="false" title="Sound is off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+        <span id="sound-label">Sound off</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
+        <span></span><span></span>
+      </button>
+    </div>
+    <span class="sr-only" id="sound-status" role="status" aria-live="polite">Sound is off.</span>
   </header>
 
   <main id="top">
@@ -245,6 +252,19 @@ Awaiting a useful question…</pre>
                 <div class="architecture-panel" id="arch-panel-detection" role="tabpanel" aria-labelledby="arch-tab-detection" hidden><span>03 / LOGIC</span><h4>Detection engine</h4><p>A conceptual place to test detection logic against defined scenarios—not a claim that an engine is implemented.</p></div>
                 <div class="architecture-panel" id="arch-panel-risk" role="tabpanel" aria-labelledby="arch-tab-risk" hidden><span>04 / ANALYSIS</span><h4>Risk analysis</h4><p>Explore how findings might be prioritized, with assumptions and uncertainty made visible rather than hidden.</p></div>
                 <div class="architecture-panel" id="arch-panel-dashboard" role="tabpanel" aria-labelledby="arch-tab-dashboard" hidden><span>05 / OUTPUT</span><h4>Dashboard</h4><p>A possible interface for communicating the model’s results; usefulness and interaction design remain research questions.</p></div>
+                <div class="shield-demo">
+                  <p class="architecture-note">Illustrative sequence only. No AWS account, telemetry, or detection service is connected.</p>
+                  <button class="shield-activate" id="shield-activate" type="button" aria-controls="shield-sequence-status">Run illustrative activation sequence <span aria-hidden="true">↗</span></button>
+                  <button class="shield-stop" id="shield-stop" type="button" hidden>Stop sequence</button>
+                  <ol class="shield-sequence" id="shield-sequence" aria-label="Illustrative Quantum Shield activation sequence">
+                    <li data-stage="0">System initialization</li>
+                    <li data-stage="1">Telemetry online</li>
+                    <li data-stage="2">Detection engine</li>
+                    <li data-stage="3">Risk analysis</li>
+                    <li data-stage="4">Shield active</li>
+                  </ol>
+                  <p class="shield-sequence-status" id="shield-sequence-status" role="status" aria-live="polite">Sequence idle / illustrative only</p>
+                </div>
               </details>
             </div>
           </details>

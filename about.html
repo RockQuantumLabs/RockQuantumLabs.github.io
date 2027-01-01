@@ -16,9 +16,6 @@
       <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
       <span>ROCK QUANTUM <b>LABS</b></span>
     </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
-      <span></span><span></span>
-    </button>
     <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
       <a href="index.html#mission">Mission</a>
       <a href="index.html#environment">Lab</a>
@@ -29,6 +26,16 @@
       <a href="index.html#watch">Technology Watch</a>
       <a href="about.html" aria-current="page">About</a>
     </nav>
+    <div class="nav-actions">
+      <button class="sound-toggle" type="button" id="sound-toggle" aria-label="Turn sound on" aria-pressed="false" title="Sound is off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+        <span id="sound-label">Sound off</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
+        <span></span><span></span>
+      </button>
+    </div>
+    <span class="sr-only" id="sound-status" role="status" aria-live="polite">Sound is off.</span>
   </header>
 
   <main class="about-page" id="top">
