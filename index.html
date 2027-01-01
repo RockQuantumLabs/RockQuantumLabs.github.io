@@ -10,6 +10,17 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <section class="boot-sequence" id="lab-boot" aria-labelledby="boot-title" role="dialog" aria-modal="true" aria-hidden="true" inert>
+    <div class="boot-frame">
+      <span class="boot-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <p class="boot-kicker">ROCK QUANTUM LABS / LOCAL INTERFACE</p>
+      <h2 id="boot-title">Establishing<br><em>the unknown.</em></h2>
+      <div class="boot-readout"><span id="boot-message">Calibrating the observation window</span><span id="boot-percent">00%</span></div>
+      <div class="boot-track"><span id="boot-fill"></span></div>
+      <p class="boot-footnote">No external systems contacted. Curiosity remains uncontained.</p>
+      <button class="boot-skip" type="button" id="boot-skip">Enter the lab <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
   <div class="noise" aria-hidden="true"></div>
   <header class="nav">
     <a class="brand" href="#top" aria-label="Rock Quantum Labs home">
@@ -21,6 +32,7 @@
     </button>
     <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
       <a href="#mission">Mission</a>
+      <a href="#environment">Lab</a>
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#roadmap">Roadmap</a>
@@ -43,12 +55,61 @@
         <p class="eyebrow"><span></span> Independent R&amp;D laboratory</p>
         <h1 id="hero-title">Building what<br><em>comes next.</em></h1>
         <p class="hero-copy">Engineering the Digital Matrix. Building the Future Forward. We don’t wait for the future to arrive. We investigate it.</p>
-        <a class="text-link" href="#research">Enter the lab <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#environment">Explore the lab <span aria-hidden="true">↗</span></a>
       </div>
       <div class="status-rail" aria-label="Laboratory status">
         <div><span class="status-dot"></span><button id="lab-pulse" type="button" title="Interface status only; no live infrastructure telemetry" aria-live="polite">Research in motion</button></div>
         <div><button class="lab-id" id="lab-id" type="button" aria-label="RQL identifier">RQL / 001</button></div>
         <div id="clock">00:00:00 UTC</div>
+      </div>
+    </section>
+
+    <section class="environment-section" id="environment" aria-labelledby="environment-title">
+      <div class="section-label"><span>00</span> Research environment</div>
+      <div class="environment-content">
+        <div class="environment-heading">
+          <div>
+            <p class="eyebrow"><span></span> A living technology laboratory</p>
+            <h2 id="environment-title">The signal field.<br><em>Choose a thread.</em></h2>
+          </div>
+          <p class="environment-intro">Not a live telemetry feed. A map of research directions connected by questions. Activate a node to see where the thread leads.</p>
+        </div>
+        <div class="signal-console">
+          <div class="signal-map" aria-label="Interactive map of RQL research directions">
+            <svg class="signal-lines" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+              <path class="signal-link-cloud" d="M300 220 130 105"/><path class="signal-link-quantum" d="M300 220 300 72"/><path class="signal-link-ai" d="M300 220 470 105"/><path class="signal-link-pqc" d="M300 220 520 220"/>
+              <path class="signal-link-cyber" d="M300 220 470 335"/><path class="signal-link-multicloud" d="M300 220 300 368"/><path class="signal-link-autonomous" d="M300 220 130 335"/><path class="signal-link-emerging" d="M300 220 80 220"/>
+              <path class="signal-orbit" d="M80 220C135 40 442 14 520 220S168 442 80 220Z"/>
+            </svg>
+            <div class="signal-core" aria-hidden="true"><span>RQL</span><i></i></div>
+            <button class="signal-node node-cloud is-active" type="button" data-signal="cloud" aria-pressed="true" aria-controls="signal-detail"><span class="node-dot"></span><span>Cloud security</span></button>
+            <button class="signal-node node-quantum" type="button" data-signal="quantum" aria-pressed="false" aria-controls="signal-detail"><span class="node-dot"></span><span>Quantum compute</span></button>
+            <button class="signal-node node-ai" type="button" data-signal="ai" aria-pressed="false" aria-controls="signal-detail"><span class="node-dot"></span><span>AI systems</span></button>
+            <button class="signal-node node-pqc" type="button" data-signal="pqc" aria-pressed="false" aria-controls="signal-detail"><span class="node-dot"></span><span>Post-quantum</span></button>
+            <button class="signal-node node-cyber" type="button" data-signal="cyber" aria-pressed="false" aria-controls="signal-detail"><span class="node-dot"></span><span>Cyber defense</span></button>
+            <button class="signal-node node-multicloud" type="button" data-signal="multicloud" aria-pressed="false" aria-controls="signal-detail"><span class="node-dot"></span><span>Multi-cloud</span></button>
+            <button class="signal-node node-autonomous" type="button" data-signal="autonomous" aria-pressed="false" aria-controls="signal-detail"><span class="node-dot"></span><span>Autonomous security</span></button>
+            <button class="signal-node node-emerging" type="button" data-signal="emerging" aria-pressed="false" aria-controls="signal-detail"><span class="node-dot"></span><span>Advanced compute</span></button>
+          </div>
+          <article class="signal-detail" id="signal-detail" aria-live="polite">
+            <p class="signal-detail-index" id="signal-index">SIGNAL / 01 — CURRENT PROJECT</p>
+            <h3 id="signal-title">Cloud security</h3>
+            <p id="signal-copy">The active RQL project lens: explore cloud architecture, security telemetry, detection hypotheses, and resilience. No connected cloud data is shown here.</p>
+            <a class="inline-link" id="signal-link" href="#projects">Inspect Quantum Shield <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <details class="lab-terminal" id="lab-terminal">
+          <summary><span class="terminal-light" aria-hidden="true"></span> Open local research console <span class="terminal-hint">SAFE MODE / NO SHELL ACCESS</span></summary>
+          <p class="terminal-intro">Ask the interface to trace a research thread. This console only responds to built-in prompts; it cannot access a system or run commands.</p>
+          <form id="console-form" autocomplete="off">
+            <label for="console-input">Research prompt</label>
+            <div class="console-entry"><span aria-hidden="true">rql://</span><input id="console-input" name="prompt" type="text" maxlength="48" spellcheck="false" placeholder="try: trace quantum" aria-describedby="console-help"><button type="submit">Query <span aria-hidden="true">↗</span></button></div>
+            <p class="console-help" id="console-help">Try <button type="button" data-command="help">help</button>, <button type="button" data-command="trace quantum">trace quantum</button>, or <button type="button" data-command="coffee">coffee</button>.</p>
+          </form>
+          <pre class="console-output" id="console-output" role="log" aria-live="polite">RQL interface / ready
+Research status / exploratory
+Awaiting a useful question…</pre>
+        </details>
       </div>
     </section>
 
@@ -159,7 +220,7 @@
           <p class="section-intro">Open a project to inspect its scope, current research direction, and what remains to be tested. No concept is presented as a finished product.</p>
         </div>
         <div class="project-list">
-          <details class="project-card">
+          <details class="project-card" data-project="quantum-shield">
             <summary>
               <span class="project-index">01</span>
               <span class="project-name"><strong>RQL Quantum Shield v0.1</strong><small>Current / primary cloud-security R&amp;D</small></span>
@@ -187,7 +248,7 @@
               </details>
             </div>
           </details>
-          <details class="project-card">
+          <details class="project-card" data-project="quantum-forge">
             <summary>
               <span class="project-index">02</span>
               <span class="project-name"><strong>Quantum Forge</strong><small>Separate quantum / PQC research project</small></span>
@@ -199,7 +260,7 @@
               <span class="project-tag">Research direction / quantum &amp; PQC</span>
             </div>
           </details>
-          <details class="project-card">
+          <details class="project-card" data-project="quantix-senesie">
             <summary>
               <span class="project-index">03</span>
               <span class="project-name"><strong>Quantix Senesie</strong><small>Future-oriented R&amp;D identity / concept</small></span>
