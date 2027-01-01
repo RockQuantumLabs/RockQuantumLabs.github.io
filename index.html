@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Rock Quantum Labs is an independent research and development laboratory exploring the next frontier of quantum systems.">
+  <meta name="description" content="Rock Quantum Labs researches cloud security, cybersecurity, artificial intelligence, quantum computing, and emerging technology.">
   <title>Rock Quantum Labs</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307111f'/%3E%3Cpath d='M14 48V32h8v16zm14 0V22h8v26zm14 0V12h8v36z' fill='%23b9df56'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -13,15 +13,20 @@
   <div class="noise" aria-hidden="true"></div>
   <header class="nav">
     <a class="brand" href="#top" aria-label="Rock Quantum Labs home">
-      <span class="brand-mark" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </span>
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
       <span>ROCK QUANTUM <b>LABS</b></span>
     </a>
-    <nav class="nav-links" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
       <a href="#mission">Mission</a>
       <a href="#research">Research</a>
-      <a href="#contact">Contact</a>
+      <a href="#projects">Projects</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#notebook">Notebook</a>
+      <a href="#watch">Technology Watch</a>
+      <a href="about.html">About</a>
     </nav>
   </header>
 
@@ -32,19 +37,14 @@
         <div class="orbit orbit-one"><i></i></div>
         <div class="orbit orbit-two"><i></i></div>
         <div class="orbit orbit-three"><i></i></div>
-        <div class="core">
-          <span class="core-ring"></span>
-          <span class="core-glow"></span>
-        </div>
+        <div class="core"><span class="core-ring"></span><span class="core-glow"></span></div>
       </div>
-
       <div class="hero-content">
-        <p class="eyebrow"><span></span> Independent R&D laboratory</p>
+        <p class="eyebrow"><span></span> Independent R&amp;D laboratory</p>
         <h1 id="hero-title">Building what<br><em>comes next.</em></h1>
         <p class="hero-copy">Rock Quantum Labs explores fundamental questions at the edge of quantum science, engineering, and emerging computation.</p>
         <a class="text-link" href="#mission">Explore our mission <span aria-hidden="true">↗</span></a>
       </div>
-
       <div class="status-rail" aria-label="Laboratory status">
         <div><span class="status-dot"></span> Systems active</div>
         <div>RQL / 001</div>
@@ -52,40 +52,248 @@
       </div>
     </section>
 
-    <section class="mission" id="mission">
+    <section class="mission" id="mission" aria-labelledby="mission-title">
       <div class="section-label"><span>01</span> Mission</div>
       <div class="mission-copy">
-        <p class="lead">We investigate, prototype, and test ideas that could reshape how information, matter, and intelligence interact.</p>
-        <p>Our work is driven by curiosity and disciplined experimentation. We bridge foundational research with practical engineering to discover systems beyond existing constraints.</p>
+        <h2 class="sr-only" id="mission-title">Our mission</h2>
+        <p class="lead">Rock Quantum Labs exists to research, develop, and advance technologies at the intersection of cloud computing, cybersecurity, artificial intelligence, quantum computing, and emerging technology.</p>
+        <p>We build experimental systems, investigate emerging threats and opportunities, and transform research into practical technologies designed for a rapidly changing digital world.</p>
+        <p>Our work begins with security, resilience, and intelligent computing—developing technologies that can help organizations understand, protect, and adapt to increasingly complex digital environments.</p>
+        <p>From cloud-native security and AI-driven detection to post-quantum cryptography and quantum technologies, RQL is focused on exploring what comes next—and building toward it.</p>
+        <p class="mission-signoff">Research. Experiment. Build. Advance.</p>
+        <a class="inline-link" href="about.html">More about RQL <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section class="research" id="research">
-      <div class="section-label"><span>02</span> Research domains</div>
-      <div class="research-grid">
-        <article>
-          <span class="card-number">01</span>
-          <div class="card-icon quantum-icon" aria-hidden="true"><i></i><i></i><i></i></div>
-          <h2>Quantum Systems</h2>
-          <p>Exploring new architectures, control methods, and physical implementations.</p>
-        </article>
-        <article>
-          <span class="card-number">02</span>
-          <div class="card-icon compute-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <h2>Emergent Computation</h2>
-          <p>Investigating novel models of processing, learning, and information flow.</p>
-        </article>
-        <article>
-          <span class="card-number">03</span>
-          <div class="card-icon materials-icon" aria-hidden="true"><i></i><i></i><i></i></div>
-          <h2>Advanced Materials</h2>
-          <p>Studying matter and mechanisms for next-generation experimental platforms.</p>
-        </article>
+    <section class="vision-section" id="vision">
+      <div class="section-label"><span>02</span> Vision</div>
+      <div class="vision-copy">
+        <p class="eyebrow"><span></span> The horizon we work toward</p>
+        <h2>A more secure,<br><em>adaptive digital world.</em></h2>
+        <p>We envision a future where intelligent, resilient technologies help people and organizations meet complexity with clarity—and where promising research becomes useful, responsible capability.</p>
+      </div>
+      <div class="vision-index" aria-hidden="true">RQL / FUTURE</div>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="section-label"><span>03</span> Research areas</div>
+      <div class="research-content">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Connected fields, practical questions</p>
+            <h2 id="research-title">Where we<br><em>focus.</em></h2>
+          </div>
+          <p class="section-intro">Filter our research areas to explore the systems, threats, and opportunities informing RQL's work.</p>
+        </div>
+        <div class="filter-list" role="group" aria-label="Filter research areas">
+          <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All areas</button>
+          <button type="button" class="filter-button" data-filter="cloud-security" aria-pressed="false">Cloud security</button>
+          <button type="button" class="filter-button" data-filter="cybersecurity" aria-pressed="false">Cybersecurity</button>
+          <button type="button" class="filter-button" data-filter="artificial-intelligence" aria-pressed="false">AI</button>
+          <button type="button" class="filter-button" data-filter="quantum" aria-pressed="false">Quantum</button>
+          <button type="button" class="filter-button" data-filter="emerging-technology" aria-pressed="false">Emerging technology</button>
+        </div>
+        <div class="research-grid">
+          <article data-categories="cloud-security cybersecurity">
+            <span class="card-number">01 / CLOUD SECURITY</span>
+            <div class="card-icon compute-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3>Cloud-native security</h3>
+            <p>Researching practical ways to improve visibility, protection, and resilience across cloud environments.</p>
+          </article>
+          <article data-categories="cybersecurity artificial-intelligence">
+            <span class="card-number">02 / CYBERSECURITY</span>
+            <div class="card-icon quantum-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Threat intelligence &amp; detection</h3>
+            <p>Exploring intelligent methods to understand evolving threats and support timely, informed responses.</p>
+          </article>
+          <article data-categories="artificial-intelligence emerging-technology">
+            <span class="card-number">03 / ARTIFICIAL INTELLIGENCE</span>
+            <div class="card-icon compute-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3>AI &amp; intelligent systems</h3>
+            <p>Investigating useful, security-conscious applications of AI for complex digital environments.</p>
+          </article>
+          <article data-categories="quantum emerging-technology">
+            <span class="card-number">04 / QUANTUM</span>
+            <div class="card-icon quantum-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Quantum technologies</h3>
+            <p>Following quantum computing and the technologies that may shape future computation.</p>
+          </article>
+          <article data-categories="cybersecurity quantum">
+            <span class="card-number">05 / POST-QUANTUM CRYPTOGRAPHY</span>
+            <div class="card-icon materials-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Post-quantum security</h3>
+            <p>Studying cryptographic transition challenges and research pathways for a quantum-aware future.</p>
+          </article>
+          <article data-categories="emerging-technology">
+            <span class="card-number">06 / EMERGING TECHNOLOGY</span>
+            <div class="card-icon materials-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Emerging computation</h3>
+            <p>Tracking new approaches to computing and their potential implications for security and society.</p>
+          </article>
+        </div>
+        <p class="filter-count" aria-live="polite">Showing 6 research areas</p>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-label"><span>04</span> Flagship projects</div>
+      <div class="projects-content">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Independent lines of inquiry</p>
+            <h2 id="projects-title">Research in<br><em>motion.</em></h2>
+          </div>
+          <p class="section-intro">Each project has its own focus. Expand a project to see what it represents and the questions it explores.</p>
+        </div>
+        <div class="project-list">
+          <details class="project-card">
+            <summary>
+              <span class="project-index">01</span>
+              <span class="project-name"><strong>RQL Quantum Shield v0.1</strong><small>Primary cloud-security R&amp;D project</small></span>
+              <span class="project-action" aria-hidden="true">+</span>
+            </summary>
+            <div class="project-detail">
+              <p>RQL Quantum Shield v0.1 is RQL's primary cloud-security research and development project. It explores how security visibility, detection, and resilience can work together in cloud-native environments.</p>
+              <p>Its name signals RQL's broader interest in preparing security thinking for a changing technology landscape; this project is focused on cloud security R&amp;D.</p>
+              <span class="project-tag">Cloud security / R&amp;D</span>
+            </div>
+          </details>
+          <details class="project-card">
+            <summary>
+              <span class="project-index">02</span>
+              <span class="project-name"><strong>Quantum Forge</strong><small>PQC Sentinel Research Module</small></span>
+              <span class="project-action" aria-hidden="true">+</span>
+            </summary>
+            <div class="project-detail">
+              <p>Quantum Forge is a separate quantum and post-quantum cryptography research project. Its PQC Sentinel Research Module represents an inquiry into cryptographic readiness and the transition challenges raised by quantum advances.</p>
+              <p>Quantum Forge is distinct from RQL Quantum Shield v0.1; the two projects address different research needs.</p>
+              <span class="project-tag">Quantum / post-quantum cryptography</span>
+            </div>
+          </details>
+          <details class="project-card">
+            <summary>
+              <span class="project-index">03</span>
+              <span class="project-name"><strong>Quantix Senesie</strong><small>Future-oriented R&amp;D identity</small></span>
+              <span class="project-action" aria-hidden="true">+</span>
+            </summary>
+            <div class="project-detail">
+              <p>Quantix Senesie is a future-oriented R&amp;D identity for exploring quantum and emerging computing, AI, advanced cybersecurity, post-quantum cryptography, and future technologies.</p>
+              <p>It describes a broad direction for inquiry, not a claim that a single product or system is already available.</p>
+              <span class="project-tag">Future research / emerging technology</span>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="stages-section" id="stages" aria-labelledby="stages-title">
+      <div class="section-label"><span>05</span> From inquiry to impact</div>
+      <div class="stages-content">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> An iterative path</p>
+            <h2 id="stages-title">Research.<br><em>Then build.</em></h2>
+          </div>
+          <p class="section-intro">Move between stages to see how questions can become practical technologies. This is a guiding process, not a claim that every project has reached every stage.</p>
+        </div>
+        <div class="stage-selector" role="tablist" aria-label="Research to product stages">
+          <button type="button" role="tab" id="stage-tab-research" aria-selected="true" aria-controls="stage-panel-research" tabindex="0">01 / Research</button>
+          <button type="button" role="tab" id="stage-tab-prototype" aria-selected="false" aria-controls="stage-panel-prototype" tabindex="-1">02 / Prototype</button>
+          <button type="button" role="tab" id="stage-tab-product" aria-selected="false" aria-controls="stage-panel-product" tabindex="-1">03 / Product</button>
+        </div>
+        <div class="stage-panel" id="stage-panel-research" role="tabpanel" aria-labelledby="stage-tab-research">
+          <span class="stage-mark" aria-hidden="true">R</span>
+          <div><p class="stage-kicker">Observe / question / understand</p><h3>Start with a better question.</h3><p>Investigate the landscape, understand emerging risks and opportunities, and establish the questions worth testing.</p></div>
+        </div>
+        <div class="stage-panel" id="stage-panel-prototype" role="tabpanel" aria-labelledby="stage-tab-prototype" hidden>
+          <span class="stage-mark" aria-hidden="true">P</span>
+          <div><p class="stage-kicker">Explore / experiment / learn</p><h3>Make ideas testable.</h3><p>Build experimental systems and prototypes to explore assumptions, learn from iteration, and find practical constraints.</p></div>
+        </div>
+        <div class="stage-panel" id="stage-panel-product" role="tabpanel" aria-labelledby="stage-tab-product" hidden>
+          <span class="stage-mark" aria-hidden="true">A</span>
+          <div><p class="stage-kicker">Refine / apply / advance</p><h3>Build toward useful technology.</h3><p>Develop promising research toward practical, responsible technologies designed for a rapidly changing digital world.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-label"><span>06</span> RQL roadmap</div>
+      <div class="roadmap-content">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Direction, not prediction</p><h2 id="roadmap-title">The work<br><em>ahead.</em></h2></div>
+          <p class="section-intro">Our roadmap describes areas of focus as research develops. Timing and outcomes depend on what experimentation reveals.</p>
+        </div>
+        <ol class="roadmap-list">
+          <li><span class="roadmap-number">01</span><div><h3>Strengthen cloud-security research</h3><p>Advance the questions and experimental systems guiding RQL Quantum Shield v0.1.</p></div><span class="roadmap-horizon">Current focus</span></li>
+          <li><span class="roadmap-number">02</span><div><h3>Explore intelligent detection</h3><p>Investigate AI-driven approaches for understanding security signals and evolving threats.</p></div><span class="roadmap-horizon">Research</span></li>
+          <li><span class="roadmap-number">03</span><div><h3>Study post-quantum readiness</h3><p>Develop the Quantum Forge PQC Sentinel research direction as a distinct line of inquiry.</p></div><span class="roadmap-horizon">Research</span></li>
+          <li><span class="roadmap-number">04</span><div><h3>Build toward emerging technologies</h3><p>Continue exploring the longer-horizon research identity represented by Quantix Senesie.</p></div><span class="roadmap-horizon">Long horizon</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="notebook-section" id="notebook" aria-labelledby="notebook-title">
+      <div class="section-label"><span>07</span> Lab notebook</div>
+      <div class="notebook-content">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Questions in progress</p><h2 id="notebook-title">Notes from<br><em>the lab.</em></h2></div>
+          <p class="section-intro">A window into the themes RQL is exploring. These research notes outline questions, not published findings or product claims.</p>
+        </div>
+        <div class="tab-layout">
+          <div class="content-tabs" role="tablist" aria-label="Lab notebook topics">
+            <button type="button" role="tab" id="notebook-tab-cloud" aria-selected="true" aria-controls="notebook-panel-cloud" tabindex="0">Cloud security</button>
+            <button type="button" role="tab" id="notebook-tab-ai" aria-selected="false" aria-controls="notebook-panel-ai" tabindex="-1">AI &amp; detection</button>
+            <button type="button" role="tab" id="notebook-tab-pqc" aria-selected="false" aria-controls="notebook-panel-pqc" tabindex="-1">PQC readiness</button>
+          </div>
+          <article class="tab-panel" id="notebook-panel-cloud" role="tabpanel" aria-labelledby="notebook-tab-cloud">
+            <p class="note-meta">FIELD NOTE / 01</p><h3>Understanding cloud-security signals</h3>
+            <p>How can teams connect cloud-native security signals into a clearer picture of exposure, activity, and resilience?</p>
+            <span class="note-status">Research question</span>
+          </article>
+          <article class="tab-panel" id="notebook-panel-ai" role="tabpanel" aria-labelledby="notebook-tab-ai" hidden>
+            <p class="note-meta">FIELD NOTE / 02</p><h3>AI-assisted threat understanding</h3>
+            <p>Where might AI support detection and analysis while keeping security, human judgment, and explainability in view?</p>
+            <span class="note-status">Research question</span>
+          </article>
+          <article class="tab-panel" id="notebook-panel-pqc" role="tabpanel" aria-labelledby="notebook-tab-pqc" hidden>
+            <p class="note-meta">FIELD NOTE / 03</p><h3>Preparing for cryptographic change</h3>
+            <p>What questions should organizations consider when exploring post-quantum cryptography and future transition readiness?</p>
+            <span class="note-status">Research question</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="watch-section" id="watch" aria-labelledby="watch-title">
+      <div class="section-label"><span>08</span> Technology watch</div>
+      <div class="watch-content">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Signals on the horizon</p><h2 id="watch-title">Watch what<br><em>changes.</em></h2></div>
+          <p class="section-intro">Explore technology areas RQL follows. This watchlist is a research lens, not a claim about specific developments or endorsements.</p>
+        </div>
+        <div class="watch-tabs" role="tablist" aria-label="Technology watch topics">
+          <button type="button" role="tab" id="watch-tab-cloud" aria-selected="true" aria-controls="watch-panel-cloud" tabindex="0">Cloud &amp; security</button>
+          <button type="button" role="tab" id="watch-tab-ai" aria-selected="false" aria-controls="watch-panel-ai" tabindex="-1">Artificial intelligence</button>
+          <button type="button" role="tab" id="watch-tab-quantum" aria-selected="false" aria-controls="watch-panel-quantum" tabindex="-1">Quantum &amp; PQC</button>
+          <button type="button" role="tab" id="watch-tab-emerging" aria-selected="false" aria-controls="watch-panel-emerging" tabindex="-1">Emerging tech</button>
+        </div>
+        <div class="watch-panel" id="watch-panel-cloud" role="tabpanel" aria-labelledby="watch-tab-cloud">
+          <span class="watch-index">01</span><div><p class="stage-kicker">Observe / cloud &amp; security</p><h3>Resilient cloud environments</h3><p>Security visibility, cloud-native architectures, threat detection, and the operational challenges of protecting evolving digital environments.</p></div>
+        </div>
+        <div class="watch-panel" id="watch-panel-ai" role="tabpanel" aria-labelledby="watch-tab-ai" hidden>
+          <span class="watch-index">02</span><div><p class="stage-kicker">Observe / artificial intelligence</p><h3>Intelligent security systems</h3><p>How AI may support analysis and response—and the importance of reliability, security, and thoughtful human oversight.</p></div>
+        </div>
+        <div class="watch-panel" id="watch-panel-quantum" role="tabpanel" aria-labelledby="watch-tab-quantum" hidden>
+          <span class="watch-index">03</span><div><p class="stage-kicker">Observe / quantum &amp; PQC</p><h3>Quantum computing and cryptographic readiness</h3><p>Quantum technologies, post-quantum cryptography, and the questions involved in understanding longer-term security implications.</p></div>
+        </div>
+        <div class="watch-panel" id="watch-panel-emerging" role="tabpanel" aria-labelledby="watch-tab-emerging" hidden>
+          <span class="watch-index">04</span><div><p class="stage-kicker">Observe / emerging technology</p><h3>New forms of computation</h3><p>Emerging computing approaches and their possible influence on digital infrastructure, cybersecurity, and future research.</p></div>
+        </div>
       </div>
     </section>
 
     <section class="contact" id="contact">
-      <p class="section-label"><span>03</span> Open channel</p>
+      <p class="section-label"><span>09</span> Open channel</p>
       <div>
         <h2>Research is a shared<br><em>frontier.</em></h2>
         <a class="contact-link" href="mailto:hello@rockquantumlabs.com">Start a conversation <span aria-hidden="true">↗</span></a>
